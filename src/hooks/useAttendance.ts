@@ -42,6 +42,7 @@ export const useChurchServices = (startDate?: string, endDate?: string) => {
       let query = supabase
         .from('church_services')
         .select('*')
+        .eq('is_deleted', false)
         .order('service_date', { ascending: false });
 
       if (startDate) {
