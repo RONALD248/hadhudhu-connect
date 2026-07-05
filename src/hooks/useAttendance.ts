@@ -172,11 +172,13 @@ export const useRemoveAttendance = () => {
 
   return useMutation({
     mutationFn: async ({ serviceId, userId }: { serviceId: string; userId: string }) => {
+      // Soft-delete: preserves the check-in record for audit.
       const { error } = await supabase
         .from('attendance_records')
-        .delete()
+        .update({ is_deleted: true, deleted_reason: 'Removed via Attendance page' })
         .eq('service_id', serviceId)
-        .eq('user_id', userId);
+        .eq('user_id', userId)
+        .eq('is_deleted', false);
 
       if (error) throw error;
     },
