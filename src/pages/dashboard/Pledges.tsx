@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePledges, useCreatePledge, useUpdatePledge, useRecordPledgePayment, usePaymentCategories, usePledgePayments, PledgeWithDetails } from '@/hooks/usePayments';
 import { useProfiles } from '@/hooks/useProfiles';
+import { useArchiveRecord } from '@/hooks/useArchive';
+import { ArchiveButton } from '@/components/admin/ArchiveButton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
