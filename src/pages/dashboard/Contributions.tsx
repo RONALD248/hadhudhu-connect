@@ -387,7 +387,7 @@ export default function Contributions() {
                     <TableHead className="hidden lg:table-cell">Reference</TableHead>
                      <TableHead>Date</TableHead>
                      <TableHead>Status</TableHead>
-                     {canRecordPayments && <TableHead className="w-[80px]">Actions</TableHead>}
+                     {canRecordPayments && <TableHead className="w-[120px]">Actions</TableHead>}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
