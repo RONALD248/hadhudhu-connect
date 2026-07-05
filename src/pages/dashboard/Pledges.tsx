@@ -558,33 +558,41 @@ export default function Pledges() {
                         <TableCell>{getStatusBadge(pledge.status, pledge.due_date)}</TableCell>
                         {canManagePledges && (
                           <TableCell>
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                  <MoreVertical className="h-4 w-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuItem onClick={() => openHistoryDialog(pledge)}>
-                                  <History className="h-4 w-4 mr-2" />
-                                  View Payment History
-                                </DropdownMenuItem>
-                                {pledge.status !== 'fulfilled' && pledge.status !== 'cancelled' && (
-                                  <>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem onClick={() => openPaymentDialog(pledge)}>
-                                      <CreditCard className="h-4 w-4 mr-2" />
-                                      Record Payment
-                                    </DropdownMenuItem>
-                                  </>
-                                )}
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem onClick={() => openEditDialog(pledge)}>
-                                  <Edit className="h-4 w-4 mr-2" />
-                                  Edit Pledge
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                            <div className="flex items-center gap-1 justify-end">
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="icon">
+                                    <MoreVertical className="h-4 w-4" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem onClick={() => openHistoryDialog(pledge)}>
+                                    <History className="h-4 w-4 mr-2" />
+                                    View Payment History
+                                  </DropdownMenuItem>
+                                  {pledge.status !== 'fulfilled' && pledge.status !== 'cancelled' && (
+                                    <>
+                                      <DropdownMenuSeparator />
+                                      <DropdownMenuItem onClick={() => openPaymentDialog(pledge)}>
+                                        <CreditCard className="h-4 w-4 mr-2" />
+                                        Record Payment
+                                      </DropdownMenuItem>
+                                    </>
+                                  )}
+                                  <DropdownMenuSeparator />
+                                  <DropdownMenuItem onClick={() => openEditDialog(pledge)}>
+                                    <Edit className="h-4 w-4 mr-2" />
+                                    Edit Pledge
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                              <ArchiveButton
+                                entityLabel="pledge"
+                                entitySummary={`${getMemberName(pledge.user_id)} · ${formatCurrency(Number(pledge.amount))} · ${pledge.payment_categories?.name || 'N/A'}`}
+                                isPending={archivePledge.isPending}
+                                onConfirm={(reason) => archivePledge.mutateAsync({ id: pledge.id, reason })}
+                              />
+                            </div>
                           </TableCell>
                         )}
                       </TableRow>
