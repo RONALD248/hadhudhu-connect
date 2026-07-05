@@ -67,6 +67,7 @@ export default function Pledges() {
   const createPledge = useCreatePledge();
   const updatePledge = useUpdatePledge();
   const recordPledgePayment = useRecordPledgePayment();
+  const archivePledge = useArchiveRecord('pledges', [['pledges']]);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
