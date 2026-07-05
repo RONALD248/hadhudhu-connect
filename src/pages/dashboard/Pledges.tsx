@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePledges, useCreatePledge, useUpdatePledge, useRecordPledgePayment, usePaymentCategories, usePledgePayments, PledgeWithDetails } from '@/hooks/usePayments';
 import { useProfiles } from '@/hooks/useProfiles';
+import { useArchiveRecord } from '@/hooks/useArchive';
+import { ArchiveButton } from '@/components/admin/ArchiveButton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -65,6 +67,7 @@ export default function Pledges() {
   const createPledge = useCreatePledge();
   const updatePledge = useUpdatePledge();
   const recordPledgePayment = useRecordPledgePayment();
+  const archivePledge = useArchiveRecord('pledges', [['pledges']]);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
@@ -555,33 +558,41 @@ export default function Pledges() {
                         <TableCell>{getStatusBadge(pledge.status, pledge.due_date)}</TableCell>
                         {canManagePledges && (
                           <TableCell>
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                  <MoreVertical className="h-4 w-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuItem onClick={() => openHistoryDialog(pledge)}>
-                                  <History className="h-4 w-4 mr-2" />
-                                  View Payment History
-                                </DropdownMenuItem>
-                                {pledge.status !== 'fulfilled' && pledge.status !== 'cancelled' && (
-                                  <>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem onClick={() => openPaymentDialog(pledge)}>
-                                      <CreditCard className="h-4 w-4 mr-2" />
-                                      Record Payment
-                                    </DropdownMenuItem>
-                                  </>
-                                )}
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem onClick={() => openEditDialog(pledge)}>
-                                  <Edit className="h-4 w-4 mr-2" />
-                                  Edit Pledge
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                            <div className="flex items-center gap-1 justify-end">
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="icon">
+                                    <MoreVertical className="h-4 w-4" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem onClick={() => openHistoryDialog(pledge)}>
+                                    <History className="h-4 w-4 mr-2" />
+                                    View Payment History
+                                  </DropdownMenuItem>
+                                  {pledge.status !== 'fulfilled' && pledge.status !== 'cancelled' && (
+                                    <>
+                                      <DropdownMenuSeparator />
+                                      <DropdownMenuItem onClick={() => openPaymentDialog(pledge)}>
+                                        <CreditCard className="h-4 w-4 mr-2" />
+                                        Record Payment
+                                      </DropdownMenuItem>
+                                    </>
+                                  )}
+                                  <DropdownMenuSeparator />
+                                  <DropdownMenuItem onClick={() => openEditDialog(pledge)}>
+                                    <Edit className="h-4 w-4 mr-2" />
+                                    Edit Pledge
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                              <ArchiveButton
+                                entityLabel="pledge"
+                                entitySummary={`${getMemberName(pledge.user_id)} · ${formatCurrency(Number(pledge.amount))} · ${pledge.payment_categories?.name || 'N/A'}`}
+                                isPending={archivePledge.isPending}
+                                onConfirm={(reason) => archivePledge.mutateAsync({ id: pledge.id, reason })}
+                              />
+                            </div>
                           </TableCell>
                         )}
                       </TableRow>

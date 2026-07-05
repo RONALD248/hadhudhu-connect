@@ -46,6 +46,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { usePayments, usePaymentCategories, useCreatePayment, PaymentWithDetails } from '@/hooks/usePayments';
 import { useProfiles } from '@/hooks/useProfiles';
 import { usePaymentConfirmations } from '@/hooks/usePaymentConfirmations';
+import { useArchiveRecord } from '@/hooks/useArchive';
+import { ArchiveButton } from '@/components/admin/ArchiveButton';
 import { PaymentSettingsDialog } from '@/components/contributions/PaymentSettingsDialog';
 import { EditPaymentDialog } from '@/components/contributions/EditPaymentDialog';
 import { PaymentInstructions } from '@/components/contributions/PaymentInstructions';
@@ -74,6 +76,7 @@ export default function Contributions() {
   const { data: profiles } = useProfiles();
   const { data: confirmations } = usePaymentConfirmations();
   const createPayment = useCreatePayment();
+  const archivePayment = useArchiveRecord('payments', [['payments'], ['pledges']]);
 
   const getConfirmation = (paymentId: string) => 
     confirmations?.find(c => c.payment_id === paymentId) || null;
@@ -384,7 +387,7 @@ export default function Contributions() {
                     <TableHead className="hidden lg:table-cell">Reference</TableHead>
                      <TableHead>Date</TableHead>
                      <TableHead>Status</TableHead>
-                     {canRecordPayments && <TableHead className="w-[80px]">Actions</TableHead>}
+                     {canRecordPayments && <TableHead className="w-[120px]">Actions</TableHead>}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -415,14 +418,22 @@ export default function Contributions() {
                        </TableCell>
                        {canRecordPayments && (
                          <TableCell>
-                           <Button
-                             variant="ghost"
-                             size="icon"
-                             onClick={() => setEditingPayment(payment)}
-                             title="Edit payment"
-                           >
-                             <Pencil className="h-4 w-4" />
-                           </Button>
+                           <div className="flex items-center gap-1">
+                             <Button
+                               variant="ghost"
+                               size="icon"
+                               onClick={() => setEditingPayment(payment)}
+                               title="Edit payment"
+                             >
+                               <Pencil className="h-4 w-4" />
+                             </Button>
+                             <ArchiveButton
+                               entityLabel="payment"
+                               entitySummary={`${payment.profiles ? `${payment.profiles.first_name} ${payment.profiles.last_name}` : 'Unknown'} · ${formatAmount(Number(payment.amount))} · ${payment.payment_date}`}
+                               isPending={archivePayment.isPending}
+                               onConfirm={(reason) => archivePayment.mutateAsync({ id: payment.id, reason })}
+                             />
+                           </div>
                          </TableCell>
                        )}
                     </TableRow>

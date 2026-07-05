@@ -42,6 +42,7 @@ export const useChurchServices = (startDate?: string, endDate?: string) => {
       let query = supabase
         .from('church_services')
         .select('*')
+        .eq('is_deleted', false)
         .order('service_date', { ascending: false });
 
       if (startDate) {
@@ -88,9 +89,10 @@ export const useDeleteService = () => {
 
   return useMutation({
     mutationFn: async (serviceId: string) => {
+      // Soft-delete: sets is_deleted=true; DB trigger logs it to activity_logs.
       const { error } = await supabase
         .from('church_services')
-        .delete()
+        .update({ is_deleted: true, deleted_reason: 'Removed via Attendance page' })
         .eq('id', serviceId);
       if (error) throw error;
     },
@@ -112,6 +114,7 @@ export const useAttendanceRecords = (serviceId: string) => {
         .from('attendance_records')
         .select('*')
         .eq('service_id', serviceId)
+        .eq('is_deleted', false)
         .order('checked_in_at', { ascending: true });
 
       if (error) throw error;
@@ -169,11 +172,13 @@ export const useRemoveAttendance = () => {
 
   return useMutation({
     mutationFn: async ({ serviceId, userId }: { serviceId: string; userId: string }) => {
+      // Soft-delete: preserves the check-in record for audit.
       const { error } = await supabase
         .from('attendance_records')
-        .delete()
+        .update({ is_deleted: true, deleted_reason: 'Removed via Attendance page' })
         .eq('service_id', serviceId)
-        .eq('user_id', userId);
+        .eq('user_id', userId)
+        .eq('is_deleted', false);
 
       if (error) throw error;
     },
@@ -192,7 +197,10 @@ export const useAttendanceStats = (startDate?: string, endDate?: string) => {
   return useQuery({
     queryKey: ['attendance-stats', startDate, endDate],
     queryFn: async () => {
-      let servicesQuery = supabase.from('church_services').select('id, service_date, service_type');
+      let servicesQuery = supabase
+        .from('church_services')
+        .select('id, service_date, service_type')
+        .eq('is_deleted', false);
       
       if (startDate) servicesQuery = servicesQuery.gte('service_date', startDate);
       if (endDate) servicesQuery = servicesQuery.lte('service_date', endDate);
@@ -209,7 +217,8 @@ export const useAttendanceStats = (startDate?: string, endDate?: string) => {
       const { data: attendance, error: attendanceError } = await supabase
         .from('attendance_records')
         .select('service_id')
-        .in('service_id', serviceIds);
+        .in('service_id', serviceIds)
+        .eq('is_deleted', false);
 
       if (attendanceError) throw attendanceError;
 

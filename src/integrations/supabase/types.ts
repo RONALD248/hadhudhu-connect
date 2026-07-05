@@ -79,7 +79,11 @@ export type Database = {
           checked_in_at: string | null
           checked_in_by: string | null
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          deleted_reason: string | null
           id: string
+          is_deleted: boolean
           notes: string | null
           service_id: string
           user_id: string
@@ -88,7 +92,11 @@ export type Database = {
           checked_in_at?: string | null
           checked_in_by?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           id?: string
+          is_deleted?: boolean
           notes?: string | null
           service_id: string
           user_id: string
@@ -97,7 +105,11 @@ export type Database = {
           checked_in_at?: string | null
           checked_in_by?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           id?: string
+          is_deleted?: boolean
           notes?: string | null
           service_id?: string
           user_id?: string
@@ -116,9 +128,13 @@ export type Database = {
         Row: {
           created_at: string | null
           created_by: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          deleted_reason: string | null
           description: string | null
           end_time: string | null
           id: string
+          is_deleted: boolean
           location: string | null
           service_date: string
           service_type: Database["public"]["Enums"]["service_type"]
@@ -129,9 +145,13 @@ export type Database = {
         Insert: {
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           end_time?: string | null
           id?: string
+          is_deleted?: boolean
           location?: string | null
           service_date: string
           service_type?: Database["public"]["Enums"]["service_type"]
@@ -142,9 +162,13 @@ export type Database = {
         Update: {
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           end_time?: string | null
           id?: string
+          is_deleted?: boolean
           location?: string | null
           service_date?: string
           service_type?: Database["public"]["Enums"]["service_type"]
@@ -188,10 +212,14 @@ export type Database = {
         Row: {
           created_at: string
           created_by: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          deleted_reason: string | null
           description: string | null
           end_time: string | null
           event_date: string
           id: string
+          is_deleted: boolean
           is_recurring: boolean
           location: string | null
           recurrence_pattern: string | null
@@ -202,10 +230,14 @@ export type Database = {
         Insert: {
           created_at?: string
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           end_time?: string | null
           event_date: string
           id?: string
+          is_deleted?: boolean
           is_recurring?: boolean
           location?: string | null
           recurrence_pattern?: string | null
@@ -216,10 +248,14 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           end_time?: string | null
           event_date?: string
           id?: string
+          is_deleted?: boolean
           is_recurring?: boolean
           location?: string | null
           recurrence_pattern?: string | null
@@ -300,7 +336,11 @@ export type Database = {
       payment_confirmations: {
         Row: {
           created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
+          deleted_reason: string | null
           id: string
+          is_deleted: boolean
           payment_id: string
           receipt_number: string | null
           receipt_sent: boolean
@@ -314,7 +354,11 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           id?: string
+          is_deleted?: boolean
           payment_id: string
           receipt_number?: string | null
           receipt_sent?: boolean
@@ -328,7 +372,11 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           id?: string
+          is_deleted?: boolean
           payment_id?: string
           receipt_number?: string | null
           receipt_sent?: boolean
@@ -385,8 +433,12 @@ export type Database = {
           amount: number
           category_id: string
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          deleted_reason: string | null
           description: string | null
           id: string
+          is_deleted: boolean
           payment_date: string
           payment_method: string
           receipt_url: string | null
@@ -399,8 +451,12 @@ export type Database = {
           amount: number
           category_id: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           id?: string
+          is_deleted?: boolean
           payment_date?: string
           payment_method?: string
           receipt_url?: string | null
@@ -413,8 +469,12 @@ export type Database = {
           amount?: number
           category_id?: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           id?: string
+          is_deleted?: boolean
           payment_date?: string
           payment_method?: string
           receipt_url?: string | null
@@ -438,10 +498,14 @@ export type Database = {
           amount: number
           category_id: string
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          deleted_reason: string | null
           description: string | null
           due_date: string | null
           fulfilled_amount: number | null
           id: string
+          is_deleted: boolean
           status: string | null
           updated_at: string | null
           user_id: string
@@ -450,10 +514,14 @@ export type Database = {
           amount: number
           category_id: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           due_date?: string | null
           fulfilled_amount?: number | null
           id?: string
+          is_deleted?: boolean
           status?: string | null
           updated_at?: string | null
           user_id: string
@@ -462,10 +530,14 @@ export type Database = {
           amount?: number
           category_id?: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          deleted_reason?: string | null
           description?: string | null
           due_date?: string | null
           fulfilled_amount?: number | null
           id?: string
+          is_deleted?: boolean
           status?: string | null
           updated_at?: string | null
           user_id?: string

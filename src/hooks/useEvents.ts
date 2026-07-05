@@ -39,6 +39,7 @@ export function useEvents(startDate?: string, endDate?: string) {
       let query = supabase
         .from('events')
         .select('*')
+        .eq('is_deleted', false)
         .order('event_date', { ascending: true });
 
       if (startDate) {
@@ -132,9 +133,10 @@ export function useDeleteEvent() {
 
   return useMutation({
     mutationFn: async (eventId: string) => {
+      // Soft-delete: sets is_deleted=true; DB trigger logs it to activity_logs.
       const { error } = await supabase
         .from('events')
-        .delete()
+        .update({ is_deleted: true, deleted_reason: 'Removed via Events page' })
         .eq('id', eventId);
 
       if (error) throw error;
