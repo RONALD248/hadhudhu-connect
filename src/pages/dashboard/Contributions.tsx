@@ -418,14 +418,22 @@ export default function Contributions() {
                        </TableCell>
                        {canRecordPayments && (
                          <TableCell>
-                           <Button
-                             variant="ghost"
-                             size="icon"
-                             onClick={() => setEditingPayment(payment)}
-                             title="Edit payment"
-                           >
-                             <Pencil className="h-4 w-4" />
-                           </Button>
+                           <div className="flex items-center gap-1">
+                             <Button
+                               variant="ghost"
+                               size="icon"
+                               onClick={() => setEditingPayment(payment)}
+                               title="Edit payment"
+                             >
+                               <Pencil className="h-4 w-4" />
+                             </Button>
+                             <ArchiveButton
+                               entityLabel="payment"
+                               entitySummary={`${payment.profiles ? `${payment.profiles.first_name} ${payment.profiles.last_name}` : 'Unknown'} · ${formatAmount(Number(payment.amount))} · ${payment.payment_date}`}
+                               isPending={archivePayment.isPending}
+                               onConfirm={(reason) => archivePayment.mutateAsync({ id: payment.id, reason })}
+                             />
+                           </div>
                          </TableCell>
                        )}
                     </TableRow>
