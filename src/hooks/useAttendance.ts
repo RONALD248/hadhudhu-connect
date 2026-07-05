@@ -197,7 +197,10 @@ export const useAttendanceStats = (startDate?: string, endDate?: string) => {
   return useQuery({
     queryKey: ['attendance-stats', startDate, endDate],
     queryFn: async () => {
-      let servicesQuery = supabase.from('church_services').select('id, service_date, service_type');
+      let servicesQuery = supabase
+        .from('church_services')
+        .select('id, service_date, service_type')
+        .eq('is_deleted', false);
       
       if (startDate) servicesQuery = servicesQuery.gte('service_date', startDate);
       if (endDate) servicesQuery = servicesQuery.lte('service_date', endDate);
@@ -214,7 +217,8 @@ export const useAttendanceStats = (startDate?: string, endDate?: string) => {
       const { data: attendance, error: attendanceError } = await supabase
         .from('attendance_records')
         .select('service_id')
-        .in('service_id', serviceIds);
+        .in('service_id', serviceIds)
+        .eq('is_deleted', false);
 
       if (attendanceError) throw attendanceError;
 
