@@ -296,6 +296,7 @@ export function usePledgePayments(pledgeUserId: string | null, pledgeCategoryId:
         .select('*')
         .eq('user_id', pledgeUserId)
         .eq('category_id', pledgeCategoryId)
+        .eq('is_deleted', false)
         .order('payment_date', { ascending: false });
 
       if (error) throw error;
