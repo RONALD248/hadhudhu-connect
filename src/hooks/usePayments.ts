@@ -61,6 +61,7 @@ export function usePayments() {
           profiles:user_id (first_name, last_name),
           payment_categories:category_id (name)
         `)
+        .eq('is_deleted', false)
         .order('payment_date', { ascending: false });
 
       if (error) throw error;
