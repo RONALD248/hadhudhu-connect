@@ -39,6 +39,7 @@ export function useEvents(startDate?: string, endDate?: string) {
       let query = supabase
         .from('events')
         .select('*')
+        .eq('is_deleted', false)
         .order('event_date', { ascending: true });
 
       if (startDate) {
