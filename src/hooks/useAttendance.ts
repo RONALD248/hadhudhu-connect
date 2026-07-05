@@ -114,6 +114,7 @@ export const useAttendanceRecords = (serviceId: string) => {
         .from('attendance_records')
         .select('*')
         .eq('service_id', serviceId)
+        .eq('is_deleted', false)
         .order('checked_in_at', { ascending: true });
 
       if (error) throw error;
