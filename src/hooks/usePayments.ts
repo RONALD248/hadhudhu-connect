@@ -316,6 +316,7 @@ export function usePledges() {
           *,
           payment_categories:category_id (name)
         `)
+        .eq('is_deleted', false)
         .order('created_at', { ascending: false });
 
       if (error) throw error;
