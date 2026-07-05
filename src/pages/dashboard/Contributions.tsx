@@ -46,6 +46,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { usePayments, usePaymentCategories, useCreatePayment, PaymentWithDetails } from '@/hooks/usePayments';
 import { useProfiles } from '@/hooks/useProfiles';
 import { usePaymentConfirmations } from '@/hooks/usePaymentConfirmations';
+import { useArchiveRecord } from '@/hooks/useArchive';
+import { ArchiveButton } from '@/components/admin/ArchiveButton';
 import { PaymentSettingsDialog } from '@/components/contributions/PaymentSettingsDialog';
 import { EditPaymentDialog } from '@/components/contributions/EditPaymentDialog';
 import { PaymentInstructions } from '@/components/contributions/PaymentInstructions';
