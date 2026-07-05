@@ -76,6 +76,7 @@ export default function Contributions() {
   const { data: profiles } = useProfiles();
   const { data: confirmations } = usePaymentConfirmations();
   const createPayment = useCreatePayment();
+  const archivePayment = useArchiveRecord('payments', [['payments'], ['pledges']]);
 
   const getConfirmation = (paymentId: string) => 
     confirmations?.find(c => c.payment_id === paymentId) || null;
