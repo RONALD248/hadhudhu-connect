@@ -89,9 +89,10 @@ export const useDeleteService = () => {
 
   return useMutation({
     mutationFn: async (serviceId: string) => {
+      // Soft-delete: sets is_deleted=true; DB trigger logs it to activity_logs.
       const { error } = await supabase
         .from('church_services')
-        .delete()
+        .update({ is_deleted: true, deleted_reason: 'Removed via Attendance page' })
         .eq('id', serviceId);
       if (error) throw error;
     },
