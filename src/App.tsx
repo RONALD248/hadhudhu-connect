@@ -31,6 +31,7 @@ import PaymentCategories from "./pages/dashboard/PaymentCategories";
 import Secretariat from "./pages/dashboard/Secretariat";
 import Attendance from "./pages/dashboard/Attendance";
 import Pledges from "./pages/dashboard/Pledges";
+import Treasury from "./pages/dashboard/Treasury";
 
 const queryClient = new QueryClient();
 
