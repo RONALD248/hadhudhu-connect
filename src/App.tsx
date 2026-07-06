@@ -60,6 +60,7 @@ const App = () => (
               </ProtectedRoute>
             }>
               <Route index element={<Dashboard />} />
+              <Route path="treasury" element={<Treasury />} />
               <Route path="members" element={<Members />} />
               <Route path="contributions" element={<Contributions />} />
               <Route path="reports" element={<Reports />} />
