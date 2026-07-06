@@ -43,6 +43,12 @@ const navItems: NavItem[] = [
     roles: ['super_admin', 'treasurer', 'secretary', 'pastor', 'elder', 'member'],
   },
   {
+    title: 'Treasury',
+    href: '/dashboard/treasury',
+    icon: Wallet,
+    roles: ['super_admin', 'treasurer'],
+  },
+  {
     title: 'Members',
     href: '/dashboard/members',
     icon: Users,
