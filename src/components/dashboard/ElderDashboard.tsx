@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { format, startOfMonth, endOfMonth, startOfYear, subMonths } from 'date-fns';
 import { toast } from 'sonner';
+import { DataExportMenu } from './DataExportMenu';
 
 export function ElderDashboard() {
   const { data: profiles, isLoading: profilesLoading } = useProfiles();
@@ -142,6 +143,7 @@ export function ElderDashboard() {
           <FileDown className="h-4 w-4" />
           Export Report
         </Button>
+        <DataExportMenu filenamePrefix="elder-report" />
         {quickActions.map((action) => (
           <Link key={action.title} to={action.href}>
             <Button variant={action.variant} className="gap-2">

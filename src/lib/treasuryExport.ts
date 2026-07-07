@@ -128,7 +128,7 @@ function download(blob: Blob, filename: string) {
 
 const stamp = () => format(new Date(), 'yyyyMMdd-HHmm');
 
-export function exportTreasuryCSV(input: TreasuryExportInput) {
+export function exportTreasuryCSV(input: TreasuryExportInput, filenamePrefix = 'treasury') {
   const { paymentRows, pledgeRows, categoryRows, summaryRows } = buildRows(input);
   const sections = [
     { title: 'SUMMARY', rows: summaryRows },
@@ -139,15 +139,15 @@ export function exportTreasuryCSV(input: TreasuryExportInput) {
   const csv = sections
     .map((s) => `${s.title}\n${toCSV(s.rows)}`)
     .join('\n\n');
-  download(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `treasury-${stamp()}.csv`);
+  download(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `${filenamePrefix}-${stamp()}.csv`);
 }
 
-export function exportTreasuryXLSX(input: TreasuryExportInput) {
+export function exportTreasuryXLSX(input: TreasuryExportInput, filenamePrefix = 'treasury') {
   const { paymentRows, pledgeRows, categoryRows, summaryRows } = buildRows(input);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'Summary');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(categoryRows), 'Categories');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(paymentRows), 'Payments');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(pledgeRows), 'Pledges');
-  XLSX.writeFile(wb, `treasury-${stamp()}.xlsx`);
+  XLSX.writeFile(wb, `${filenamePrefix}-${stamp()}.xlsx`);
 }
