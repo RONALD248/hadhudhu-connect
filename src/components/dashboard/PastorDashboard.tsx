@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { format, startOfMonth, endOfMonth, startOfYear, subMonths } from 'date-fns';
 import { toast } from 'sonner';
+import { DataExportMenu } from './DataExportMenu';
 
 export function PastorDashboard() {
   const { data: profiles, isLoading: profilesLoading } = useProfiles();
