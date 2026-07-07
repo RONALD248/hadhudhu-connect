@@ -70,4 +70,23 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    target: "es2020",
+    cssCodeSplit: true,
+    sourcemap: false,
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          "query": ["@tanstack/react-query"],
+          "supabase": ["@supabase/supabase-js"],
+          "charts": ["recharts"],
+          "pdf": ["jspdf", "jspdf-autotable", "html2canvas"],
+          "xlsx": ["xlsx"],
+          "date": ["date-fns"],
+        },
+      },
+    },
+  },
 }));
