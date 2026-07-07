@@ -135,6 +135,7 @@ export function PastorDashboard() {
           <FileDown className="h-4 w-4" />
           Export Report
         </Button>
+        <DataExportMenu filenamePrefix="pastor-report" />
         {quickActions.map((action) => (
           <Link key={action.title} to={action.href}>
             <Button variant={action.variant} className="gap-2">
