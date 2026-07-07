@@ -143,6 +143,7 @@ export function ElderDashboard() {
           <FileDown className="h-4 w-4" />
           Export Report
         </Button>
+        <DataExportMenu filenamePrefix="elder-report" />
         {quickActions.map((action) => (
           <Link key={action.title} to={action.href}>
             <Button variant={action.variant} className="gap-2">
