@@ -28,7 +28,7 @@ export default function Install() {
         <div className="text-center mb-10">
           <div className="mb-6 flex justify-center">
             <div className="h-20 w-20 rounded-2xl bg-primary flex items-center justify-center shadow-lg">
-              <img src="/pwa-192x192.png" alt="App Icon" className="h-16 w-16 rounded-xl" />
+              <img src="/pwa-192x192.png" alt="Hadhudhu SDA Church app icon" className="h-16 w-16 rounded-xl" />
             </div>
           </div>
           <h1 className="text-3xl font-bold text-foreground mb-3">How to Install the App</h1>

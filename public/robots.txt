@@ -12,3 +12,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /auth/reset-password
+
+Sitemap: https://sacred-harmony-db.lovable.app/sitemap.xml

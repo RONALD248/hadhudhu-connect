@@ -1,0 +1,12 @@
+# Hadhudhu SDA Church Management System
+
+> A digital platform for the Hadhudhu Seventh-day Adventist Church (Uranga District) providing transparent treasury management, member administration, contributions tracking, event planning, and church record-keeping.
+
+The application serves church leadership (super admin, treasurer, secretary, pastor, elder) and members. It centralizes financial contributions with dual-control receipts, pledge tracking, attendance, departments, and events.
+
+## Pages
+
+- [Home](/): Overview of the Hadhudhu SDA Church Management System and its features.
+- [Install the App](/install): Instructions for installing the progressive web app on iOS, Android, and desktop.
+- [Sign In](/auth/login): Member and staff sign-in page.
+- [Register](/auth/register): New member registration page.

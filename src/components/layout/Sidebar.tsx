@@ -163,6 +163,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             size="icon"
             className="lg:hidden text-sidebar-foreground hover:bg-sidebar-accent"
             onClick={onClose}
+            aria-label="Close navigation menu"
           >
             <ChevronLeft className="h-5 w-5" />
           </Button>
