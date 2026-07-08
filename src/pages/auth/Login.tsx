@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Church, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { PageMeta } from '@/components/seo/PageMeta';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -41,8 +42,14 @@ export default function Login() {
 
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-4">
+    <main className="min-h-screen flex items-center justify-center bg-gradient-hero p-4">
+      <PageMeta
+        title="Sign In"
+        description="Sign in to the Hadhudhu SDA Church Management System to access your dashboard, contributions, and church records."
+        path="/auth/login"
+      />
       <div className="w-full max-w-md animate-slide-up">
+        <h1 className="sr-only">Sign in to Hadhudhu SDA Church Management System</h1>
         {/* Logo */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex flex-col items-center gap-2">
