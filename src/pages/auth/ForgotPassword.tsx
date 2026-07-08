@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Church, Loader2, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { PageMeta } from '@/components/seo/PageMeta';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -42,8 +43,14 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-4">
+    <main className="min-h-screen flex items-center justify-center bg-gradient-hero p-4">
+      <PageMeta
+        title="Reset Password"
+        description="Request a password reset link for your Hadhudhu SDA Church Management System account."
+        path="/auth/forgot-password"
+      />
       <div className="w-full max-w-md animate-slide-up">
+        <h1 className="sr-only">Reset your Hadhudhu SDA Church account password</h1>
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex flex-col items-center gap-2">
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-secondary shadow-glow">
