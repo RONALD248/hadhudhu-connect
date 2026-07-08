@@ -49,6 +49,7 @@ export function Header({ onMenuClick }: HeaderProps) {
         size="icon"
         className="lg:hidden"
         onClick={onMenuClick}
+        aria-label="Open navigation menu"
       >
         <Menu className="h-5 w-5" />
       </Button>
@@ -60,12 +61,13 @@ export function Header({ onMenuClick }: HeaderProps) {
             type="search"
             placeholder="Search members, payments..."
             className="pl-9 bg-muted/50"
+            aria-label="Search members and payments"
           />
         </div>
       </div>
 
       <div className="flex items-center gap-2 ml-auto">
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative" aria-label="Notifications (3 unread)">
           <Bell className="h-5 w-5" />
           <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-[10px] font-medium text-destructive-foreground flex items-center justify-center">
             3

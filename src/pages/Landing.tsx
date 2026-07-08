@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { PageMeta } from '@/components/seo/PageMeta';
 import { 
   Church, 
   Users, 
@@ -56,6 +57,26 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-background">
+      <PageMeta
+        title="Hadhudhu SDA Church Management System"
+        description="Transparent treasury, member administration, and church record-keeping for the Hadhudhu Seventh-day Adventist Church, Uranga District."
+        path="/"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Hadhudhu SDA Church',
+            url: 'https://sacred-harmony-db.lovable.app/',
+            description: 'Seventh-day Adventist Church in Uranga District (Hadhudhu).',
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Hadhudhu SDA Church Management System',
+            url: 'https://sacred-harmony-db.lovable.app/',
+          },
+        ]}
+      />
       {/* Navigation */}
       <nav className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-md">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -86,6 +107,7 @@ export default function Landing() {
         </div>
       </nav>
 
+      <main>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-hero py-20 lg:py-32">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
@@ -233,6 +255,7 @@ export default function Landing() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-border bg-card py-12">

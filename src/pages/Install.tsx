@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { PageMeta } from '@/components/seo/PageMeta';
 import {
   Smartphone,
   Monitor,
@@ -14,6 +15,11 @@ import {
 export default function Install() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
+      <PageMeta
+        title="Install the App"
+        description="Step-by-step guide to installing the Hadhudhu SDA Church Management System as a progressive web app on iPhone, Android, and desktop."
+        path="/install"
+      />
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
@@ -28,7 +34,7 @@ export default function Install() {
         <div className="text-center mb-10">
           <div className="mb-6 flex justify-center">
             <div className="h-20 w-20 rounded-2xl bg-primary flex items-center justify-center shadow-lg">
-              <img src="/pwa-192x192.png" alt="App Icon" className="h-16 w-16 rounded-xl" />
+              <img src="/pwa-192x192.png" alt="Hadhudhu SDA Church app icon" className="h-16 w-16 rounded-xl" />
             </div>
           </div>
           <h1 className="text-3xl font-bold text-foreground mb-3">How to Install the App</h1>

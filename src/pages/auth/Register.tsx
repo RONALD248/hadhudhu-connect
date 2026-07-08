@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Church, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { PageMeta } from '@/components/seo/PageMeta';
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -75,8 +76,14 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-4 py-8">
+    <main className="min-h-screen flex items-center justify-center bg-gradient-hero p-4 py-8">
+      <PageMeta
+        title="Create an Account"
+        description="Register for the Hadhudhu SDA Church Management System to join our community, track contributions, and stay connected."
+        path="/auth/register"
+      />
       <div className="w-full max-w-md animate-slide-up">
+        <h1 className="sr-only">Create your Hadhudhu SDA Church account</h1>
         {/* Logo */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex flex-col items-center gap-2">
@@ -172,6 +179,7 @@ export default function Register() {
                     size="icon"
                     className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                     onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4 text-muted-foreground" />
@@ -220,6 +228,6 @@ export default function Register() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }

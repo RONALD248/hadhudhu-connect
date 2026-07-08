@@ -1,4 +1,5 @@
 import { useAuth } from '@/contexts/AuthContext';
+import { PageMeta } from '@/components/seo/PageMeta';
 import { SecretaryDashboard } from '@/components/dashboard/SecretaryDashboard';
 import { TreasurerDashboard } from '@/components/dashboard/TreasurerDashboard';
 import { PastorDashboard } from '@/components/dashboard/PastorDashboard';
@@ -54,6 +55,11 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6 animate-fade-in">
+      <PageMeta
+        title="Dashboard"
+        description="Your Hadhudhu SDA Church Management System dashboard with role-specific stats and quick actions."
+        path="/dashboard"
+      />
       {/* Welcome Section */}
       <div className="page-header">
         <h1 className="page-title">
