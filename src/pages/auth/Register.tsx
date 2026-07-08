@@ -228,6 +228,6 @@ export default function Register() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }
