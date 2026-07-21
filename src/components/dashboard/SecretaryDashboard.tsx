@@ -49,7 +49,7 @@ export function SecretaryDashboard() {
       value: profilesLoading ? '...' : baptizedMembers.toString(),
       icon: TrendingUp,
       href: '/dashboard/secretariat',
-      description: `${Math.round((baptizedMembers / totalMembers) * 100) || 0}% of total`,
+      description: `${baptizedPct}% of total`,
     },
     {
       title: 'Departments',
@@ -96,7 +96,7 @@ export function SecretaryDashboard() {
       reportTitle: 'Secretary Report',
       stats: [
         { title: 'Total Members', value: totalMembers.toString(), description: `${activeMembers} active` },
-        { title: 'Baptized Members', value: baptizedMembers.toString(), description: `${Math.round((baptizedMembers / totalMembers) * 100) || 0}% of total` },
+        { title: 'Baptized Members', value: baptizedMembers.toString(), description: `${baptizedPct}% of total` },
         { title: 'Active Departments', value: activeDepartments.toString(), description: 'Ministries' },
         { title: 'Avg Attendance', value: attendanceStats?.averageAttendance?.toString() || '0', description: 'This month' },
         { title: 'Services This Month', value: (attendanceStats?.totalServices || 0).toString(), description: `${attendanceStats?.totalAttendance || 0} total attendance` },
