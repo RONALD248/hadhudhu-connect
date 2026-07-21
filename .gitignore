@@ -26,3 +26,6 @@ dist-ssr
 # Test regression artifacts (uploaded by CI on failure)
 test-artifacts/
 
+
+e2e/screenshots/
+e2e/report.json
