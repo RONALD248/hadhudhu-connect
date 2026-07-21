@@ -227,10 +227,10 @@ export default function Reports() {
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { label: 'Average Monthly Collection', value: formatCurrency(metrics.avgMonthly) },
-              { label: 'Highest Collection Month', value: metrics.highestMonth, subtext: metrics.highestAmount > 0 ? formatCurrency(metrics.highestAmount) : undefined },
-              { label: 'Active Contributors', value: metrics.activeContributors.toString() },
-              { label: 'Total Members', value: profiles.length.toString() },
+              { label: `Average Monthly Collection (${currentYear})`, value: formatCurrency(metrics.avgMonthly), subtext: 'YTD ÷ months elapsed' },
+              { label: 'Highest Collection Month (last 6)', value: metrics.highestMonth, subtext: metrics.highestAmount > 0 ? formatCurrency(metrics.highestAmount) : undefined },
+              { label: `Unique Contributors (${currentYear})`, value: metrics.activeContributors.toString(), subtext: `${profiles.filter(p => p.is_active).length} active members` },
+              { label: 'Registered Members', value: profiles.length.toString(), subtext: `${profiles.filter(p => p.is_active).length} active` },
             ].map((metric, index) => (
               <div key={index} className="p-4 rounded-lg bg-muted/50">
                 <p className="text-sm text-muted-foreground">{metric.label}</p>
