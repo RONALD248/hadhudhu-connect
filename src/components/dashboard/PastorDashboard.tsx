@@ -41,10 +41,18 @@ export function PastorDashboard() {
   const totalMembers = profiles?.length || 0;
   const activeMembers = profiles?.filter(p => p.is_active)?.length || 0;
   const baptizedMembers = profiles?.filter(p => p.baptism_date)?.length || 0;
+  const baptizedPct = totalMembers > 0 ? Math.round((baptizedMembers / totalMembers) * 100) : 0;
   const monthlyPayments = payments?.filter(p => new Date(p.payment_date) >= monthStart) || [];
   const yearlyPayments = payments?.filter(p => new Date(p.payment_date) >= yearStart) || [];
   const monthlyTotal = monthlyPayments.reduce((sum, p) => sum + Number(p.amount), 0);
   const yearlyTotal = yearlyPayments.reduce((sum, p) => sum + Number(p.amount), 0);
+  const isTithe = (p: { payment_categories?: { code?: string | null; name?: string | null } | null }) => {
+    const code = (p.payment_categories?.code || '').toUpperCase();
+    const name = (p.payment_categories?.name || '').toUpperCase();
+    return code === 'TITHE' || name.includes('TITHE');
+  };
+  const monthlyTithe = monthlyPayments.filter(isTithe).reduce((s, p) => s + Number(p.amount), 0);
+  const monthlyTitheCount = monthlyPayments.filter(isTithe).length;
   const activeDepartments = departments?.filter(d => d.is_active)?.length || 0;
   const recentServices = services?.slice(0, 5) || [];
 
@@ -61,21 +69,25 @@ export function PastorDashboard() {
       value: profilesLoading ? '...' : baptizedMembers.toString(),
       icon: Heart,
       href: '/dashboard/members',
-      description: `${Math.round((baptizedMembers / totalMembers) * 100) || 0}% of congregation`,
+      description: `${baptizedPct}% of congregation`,
     },
     {
       title: 'Monthly Tithe',
-      value: `KES ${monthlyTotal.toLocaleString()}`,
+      value: `KES ${monthlyTithe.toLocaleString()}`,
       icon: Wallet,
       href: '/dashboard/contributions',
-      description: `${monthlyPayments.length} contributions`,
+      description: monthlyTitheCount > 0
+        ? `${monthlyTitheCount} tithe entries`
+        : 'No tithe recorded this month',
     },
     {
       title: 'Avg Attendance',
       value: attendanceStats?.averageAttendance?.toString() || '0',
       icon: ClipboardCheck,
       href: '/dashboard/attendance',
-      description: 'Members per service',
+      description: (attendanceStats?.totalServices || 0) > 0
+        ? `Across ${attendanceStats?.totalServices} service${attendanceStats?.totalServices === 1 ? '' : 's'} this month`
+        : 'No services this month',
     },
   ];
 
