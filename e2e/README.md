@@ -1,35 +1,54 @@
-# Dashboard end-to-end walkthrough
+# E2E test suite
 
-Playwright script that signs in, visits every `/dashboard/*` route, and
-reports broken pages, console errors, and failed network requests.
+Two Playwright scripts. Both are standalone Node scripts — no runner,
+no config. They exit non-zero on failure so CI can gate on them.
 
-## Run locally
+## 1. Single-account walkthrough
+
+`e2e/dashboard-walkthrough.mjs` — signs in once (Super Admin
+recommended) and visits every `/dashboard/*` route.
+
+See earlier section for env vars and output.
+
+## 2. Role-based access matrix
+
+`e2e/roles-walkthrough.mjs` — signs in as each role in turn and
+asserts each route matches the app's access matrix (mirrored from
+`src/components/layout/Sidebar.tsx`).
+
+### Enforcement types
+
+| Type       | Meaning                                                               |
+| ---------- | --------------------------------------------------------------------- |
+| `allowed`  | Role is in the route's whitelist — page must load without errors.     |
+| `hardDeny` | Route calls `<Navigate to="/dashboard" />` for unauthorised roles.    |
+|            | Currently applies only to `/dashboard/treasury`.                      |
+| `softDeny` | Route renders for everyone but hides gated controls. Must not crash.  |
+
+### Credentials
+
+Provide any subset. Roles without credentials are skipped.
 
 ```bash
-# 1. Make sure the app is running
-bun run dev   # serves on http://localhost:8080
+export E2E_SUPER_ADMIN_EMAIL=... E2E_SUPER_ADMIN_PASSWORD=...
+export E2E_TREASURER_EMAIL=...   E2E_TREASURER_PASSWORD=...
+export E2E_SECRETARY_EMAIL=...   E2E_SECRETARY_PASSWORD=...
+export E2E_PASTOR_EMAIL=...      E2E_PASTOR_PASSWORD=...
+export E2E_ELDER_EMAIL=...       E2E_ELDER_PASSWORD=...
+export E2E_MEMBER_EMAIL=...      E2E_MEMBER_PASSWORD=...
 
-# 2. In another shell, install Playwright (once)
-bunx playwright install chromium
-
-# 3. Run the walkthrough with a real account
-BASE_URL=http://localhost:8080 \
-E2E_EMAIL=you@example.com \
-E2E_PASSWORD=your-password \
-node e2e/dashboard-walkthrough.mjs
+BASE_URL=http://localhost:8080 node e2e/roles-walkthrough.mjs
 ```
 
-Use a **Super Admin** account so every route is reachable (Treasury,
-User Management, Activity Logs are role-gated).
+### Output
 
-## Output
+- `e2e/roles-output/report.json` — one entry per role×route
+- `e2e/roles-output/{role}_dashboard_*.png` — screenshot per check
+- Exit code `1` if any check failed
 
-- `e2e/report.json` — per-route status, console messages, network errors
-- `e2e/screenshots/*.png` — one screenshot per route
-- Exit code `1` if any route failed
+### Updating the matrix
 
-## In the Lovable sandbox
-
-If `LOVABLE_BROWSER_SUPABASE_SESSION_JSON` is set (managed session),
-the script restores it into `localStorage` automatically — no
-credentials needed.
+When a route's role list changes in `Sidebar.tsx`, update the `ROUTES`
+constant at the top of `roles-walkthrough.mjs` to match. The
+`hardDeny` flag must also be set for any route that returns
+`<Navigate to="/dashboard" />` for unauthorised roles.
