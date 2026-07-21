@@ -126,8 +126,9 @@ export function PastorDashboard() {
       reportTitle: 'Pastoral Report',
       stats: [
         { title: 'Total Members', value: totalMembers.toString(), description: `${activeMembers} active` },
-        { title: 'Baptized Members', value: baptizedMembers.toString(), description: `${Math.round((baptizedMembers / totalMembers) * 100) || 0}% of congregation` },
-        { title: 'Monthly Collections', value: `KES ${monthlyTotal.toLocaleString()}`, description: `${monthlyPayments.length} contributions` },
+        { title: 'Baptized Members', value: baptizedMembers.toString(), description: `${baptizedPct}% of congregation` },
+        { title: 'Monthly Tithe', value: `KES ${monthlyTithe.toLocaleString()}`, description: `${monthlyTitheCount} tithe entries` },
+        { title: 'Monthly Collections (All)', value: `KES ${monthlyTotal.toLocaleString()}`, description: `${monthlyPayments.length} contributions` },
         { title: 'Avg Attendance', value: attendanceStats?.averageAttendance?.toString() || '0', description: 'Per service' },
         { title: 'Active Departments', value: activeDepartments.toString(), description: 'Ministries' },
         { title: 'YTD Collections', value: `KES ${yearlyTotal.toLocaleString()}`, description: `${yearlyPayments.length} contributions` },
