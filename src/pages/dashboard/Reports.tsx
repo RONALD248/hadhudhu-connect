@@ -87,8 +87,8 @@ export default function Reports() {
     const yearPayments = payments.filter(p => p.payment_date.startsWith(currentYear.toString()));
     const totalAmount = yearPayments.reduce((sum, p) => sum + Number(p.amount), 0);
     const uniqueContributors = new Set(yearPayments.map(p => p.user_id)).size;
-    
-    // Find highest month
+
+    // Find highest month in the last 6 months window
     let highestMonth = '';
     let highestAmount = 0;
     monthlyData.forEach(m => {
@@ -97,10 +97,11 @@ export default function Reports() {
         highestMonth = m.month;
       }
     });
-    
-    const monthsWithData = monthlyData.filter(m => m.total > 0).length;
-    const avgMonthly = monthsWithData > 0 ? totalAmount / monthsWithData : 0;
-    
+
+    // Average monthly = YTD total ÷ months elapsed so far this year
+    const monthsElapsed = new Date().getMonth() + 1;
+    const avgMonthly = monthsElapsed > 0 ? totalAmount / monthsElapsed : 0;
+
     return {
       avgMonthly,
       highestMonth: highestMonth ? `${highestMonth} ${currentYear}` : 'N/A',
@@ -226,10 +227,10 @@ export default function Reports() {
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { label: 'Average Monthly Collection', value: formatCurrency(metrics.avgMonthly) },
-              { label: 'Highest Collection Month', value: metrics.highestMonth, subtext: metrics.highestAmount > 0 ? formatCurrency(metrics.highestAmount) : undefined },
-              { label: 'Active Contributors', value: metrics.activeContributors.toString() },
-              { label: 'Total Members', value: profiles.length.toString() },
+              { label: `Average Monthly Collection (${currentYear})`, value: formatCurrency(metrics.avgMonthly), subtext: 'YTD ÷ months elapsed' },
+              { label: 'Highest Collection Month (last 6)', value: metrics.highestMonth, subtext: metrics.highestAmount > 0 ? formatCurrency(metrics.highestAmount) : undefined },
+              { label: `Unique Contributors (${currentYear})`, value: metrics.activeContributors.toString(), subtext: `${profiles.filter(p => p.is_active).length} active members` },
+              { label: 'Registered Members', value: profiles.length.toString(), subtext: `${profiles.filter(p => p.is_active).length} active` },
             ].map((metric, index) => (
               <div key={index} className="p-4 rounded-lg bg-muted/50">
                 <p className="text-sm text-muted-foreground">{metric.label}</p>
