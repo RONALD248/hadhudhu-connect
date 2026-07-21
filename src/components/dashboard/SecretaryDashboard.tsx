@@ -32,6 +32,7 @@ export function SecretaryDashboard() {
   const totalMembers = profiles?.length || 0;
   const activeMembers = profiles?.filter(p => p.is_active)?.length || 0;
   const baptizedMembers = profiles?.filter(p => p.baptism_date)?.length || 0;
+  const baptizedPct = totalMembers > 0 ? Math.round((baptizedMembers / totalMembers) * 100) : 0;
   const activeDepartments = departments?.filter(d => d.is_active)?.length || 0;
   const recentServices = services?.slice(0, 5) || [];
 
