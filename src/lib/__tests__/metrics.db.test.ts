@@ -193,17 +193,14 @@ d('metrics: dashboard KPIs match SQL aggregates', () => {
 
   it('activeDepartments matches SQL count', async () => {
     const { rows } = await client.query(
-      `SELECT id, is_active FROM departments
-        WHERE COALESCE(is_deleted, false) = false`,
+      `SELECT id, is_active FROM departments`,
     );
     const depts: MetricDepartment[] = rows.map((r) => ({
       id: r.id,
       is_active: r.is_active,
     }));
     const { rows: agg } = await client.query(
-      `SELECT COUNT(*) FILTER (WHERE is_active)::int AS n
-         FROM departments
-        WHERE COALESCE(is_deleted, false) = false`,
+      `SELECT COUNT(*) FILTER (WHERE is_active)::int AS n FROM departments`,
     );
     expect(activeDepartments(depts)).toBe(agg[0].n);
   });
