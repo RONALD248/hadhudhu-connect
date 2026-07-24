@@ -49,7 +49,8 @@ let client: Client;
 
 d('metrics: dashboard KPIs match SQL aggregates', () => {
   beforeAll(async () => {
-    client = new Client();
+    // Managed PG* env vars use TLS with a self-signed chain; skip verify.
+    client = new Client({ ssl: { rejectUnauthorized: false } });
     await client.connect();
   });
   afterAll(async () => {
