@@ -117,7 +117,10 @@ export function useCreatePayment() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['payments'] });
+      ['payments', 'pledges', 'pledge_payments', 'payment_confirmations', 'my_receipts', 'activity_logs'].forEach((key) =>
+        queryClient.invalidateQueries({ queryKey: [key] })
+      );
+
       toast({
         title: 'Success',
         description: 'Payment recorded successfully.',
@@ -150,7 +153,10 @@ export function useUpdatePayment() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['payments'] });
+      ['payments', 'pledges', 'payment_confirmations', 'my_receipts', 'activity_logs'].forEach((key) =>
+        queryClient.invalidateQueries({ queryKey: [key] })
+      );
+
       toast({
         title: 'Success',
         description: 'Payment updated successfully.',
