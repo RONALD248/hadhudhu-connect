@@ -40,13 +40,15 @@ const Treasury = lazy(() => import("./pages/dashboard/Treasury"));
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 60 * 1000,
+      staleTime: 15 * 1000,
       gcTime: 5 * 60 * 1000,
-      refetchOnWindowFocus: false,
+      refetchOnWindowFocus: true,
+      refetchOnReconnect: true,
       retry: 1,
     },
   },
 });
+
 
 const RouteFallback = () => (
   <div className="flex min-h-[50vh] items-center justify-center">
