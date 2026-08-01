@@ -450,7 +450,9 @@ export default function DataManagement() {
       <PageMeta
         title="Data Management | Hadhudhu SDA Church"
         description="Super admin console to correct, archive or delete any record captured in the church management system."
+        path="/dashboard/data-management"
       />
+
       <div className="page-header">
         <h1 className="page-title">Data Management</h1>
         <p className="page-subtitle">
