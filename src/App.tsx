@@ -85,6 +85,8 @@ const App = () => (
               }>
                 <Route index element={<Dashboard />} />
                 <Route path="treasury" element={<Treasury />} />
+                <Route path="data-management" element={<DataManagement />} />
+
                 <Route path="members" element={<Members />} />
                 <Route path="contributions" element={<Contributions />} />
                 <Route path="reports" element={<Reports />} />
