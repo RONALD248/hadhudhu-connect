@@ -36,6 +36,8 @@ const Secretariat = lazy(() => import("./pages/dashboard/Secretariat"));
 const Attendance = lazy(() => import("./pages/dashboard/Attendance"));
 const Pledges = lazy(() => import("./pages/dashboard/Pledges"));
 const Treasury = lazy(() => import("./pages/dashboard/Treasury"));
+const DataManagement = lazy(() => import("./pages/dashboard/DataManagement"));
+
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -83,6 +85,8 @@ const App = () => (
               }>
                 <Route index element={<Dashboard />} />
                 <Route path="treasury" element={<Treasury />} />
+                <Route path="data-management" element={<DataManagement />} />
+
                 <Route path="members" element={<Members />} />
                 <Route path="contributions" element={<Contributions />} />
                 <Route path="reports" element={<Reports />} />

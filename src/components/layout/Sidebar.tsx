@@ -20,6 +20,8 @@ import {
   ClipboardCheck,
   HandCoins,
   Download,
+  Database,
+
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -109,11 +111,18 @@ const navItems: NavItem[] = [
     roles: ['super_admin'],
   },
   {
+    title: 'Data Management',
+    href: '/dashboard/data-management',
+    icon: Database,
+    roles: ['super_admin'],
+  },
+  {
     title: 'Activity Logs',
     href: '/dashboard/activity-logs',
     icon: ScrollText,
     roles: ['super_admin'],
   },
+
   {
     title: 'Settings',
     href: '/dashboard/settings',
