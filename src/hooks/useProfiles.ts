@@ -9,6 +9,8 @@ export interface Profile {
   first_name: string;
   last_name: string;
   phone: string | null;
+  email?: string | null;
+
   address: string | null;
   gender: string | null;
   marital_status: string | null;
