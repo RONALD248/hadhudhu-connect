@@ -66,6 +66,7 @@ export default function Members() {
     first_name: '',
     last_name: '',
     phone: '',
+    email: '',
     gender: '',
     marital_status: '',
     address: '',
@@ -76,6 +77,7 @@ export default function Members() {
     emergency_contact_name: '',
     emergency_contact_phone: '',
   });
+
   
   const { data: profiles, isLoading: profilesLoading } = useProfiles();
   const { data: departments } = useDepartments();
@@ -140,6 +142,7 @@ export default function Members() {
         first_name: firstName,
         last_name: lastName,
         phone: formData.phone.trim() || null,
+        email: formData.email.trim().toLowerCase() || null,
         gender: formData.gender || null,
         marital_status: formData.marital_status || null,
         address: formData.address.trim() || null,
@@ -158,6 +161,7 @@ export default function Members() {
         first_name: '',
         last_name: '',
         phone: '',
+        email: '',
         gender: '',
         marital_status: '',
         address: '',
@@ -168,6 +172,7 @@ export default function Members() {
         emergency_contact_name: '',
         emergency_contact_phone: '',
       });
+
       setIsAddDialogOpen(false);
     } catch (error) {
       // Error handled in hook
@@ -270,6 +275,17 @@ export default function Members() {
                     />
                   </div>
                 </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email Address</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    placeholder="member@example.com"
+                  />
+                </div>
+
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="gender">Gender</Label>
