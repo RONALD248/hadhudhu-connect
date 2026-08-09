@@ -558,6 +558,7 @@ export type Database = {
           baptism_date: string | null
           created_at: string | null
           date_of_birth: string | null
+          email: string | null
           emergency_contact_name: string | null
           emergency_contact_phone: string | null
           employer: string | null
@@ -579,6 +580,7 @@ export type Database = {
           baptism_date?: string | null
           created_at?: string | null
           date_of_birth?: string | null
+          email?: string | null
           emergency_contact_name?: string | null
           emergency_contact_phone?: string | null
           employer?: string | null
@@ -600,6 +602,7 @@ export type Database = {
           baptism_date?: string | null
           created_at?: string | null
           date_of_birth?: string | null
+          email?: string | null
           emergency_contact_name?: string | null
           emergency_contact_phone?: string | null
           employer?: string | null
@@ -737,6 +740,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      normalize_phone: { Args: { _phone: string }; Returns: string }
     }
     Enums: {
       app_role:
