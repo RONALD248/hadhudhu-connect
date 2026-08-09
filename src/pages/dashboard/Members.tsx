@@ -97,14 +97,22 @@ export default function Members() {
 
   const generateMembershipNumber = () => {
     const year = new Date().getFullYear();
-    const random = Math.floor(Math.random() * 9000) + 1000;
-    return `HAD-${year}-${random}`;
+    const existing = new Set((profiles || []).map((p) => p.membership_number).filter(Boolean));
+    let candidate = '';
+    do {
+      const random = Math.floor(Math.random() * 900000) + 100000;
+      candidate = `HAD-${year}-${random}`;
+    } while (existing.has(candidate));
+    return candidate;
   };
 
   const handleAddMember = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!formData.first_name || !formData.last_name) {
+
+    const firstName = formData.first_name.trim();
+    const lastName = formData.last_name.trim();
+
+    if (!firstName || !lastName) {
       toast({
         title: 'Missing required fields',
         description: 'Please fill in first name and last name.',
@@ -113,19 +121,37 @@ export default function Members() {
       return;
     }
 
+    const membershipNumber = formData.membership_number.trim() || generateMembershipNumber();
+
+    if (
+      formData.membership_number.trim() &&
+      (profiles || []).some((p) => p.membership_number === membershipNumber)
+    ) {
+      toast({
+        title: 'Duplicate membership number',
+        description: 'That membership number is already in use.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     try {
       await createProfile.mutateAsync({
-        first_name: formData.first_name,
-        last_name: formData.last_name,
-        phone: formData.phone || null,
+        first_name: firstName,
+        last_name: lastName,
+        phone: formData.phone.trim() || null,
         gender: formData.gender || null,
         marital_status: formData.marital_status || null,
-        address: formData.address || null,
-        occupation: formData.occupation || null,
+        address: formData.address.trim() || null,
+        occupation: formData.occupation.trim() || null,
         baptism_date: formData.baptism_date || null,
-        membership_number: formData.membership_number || generateMembershipNumber(),
+        date_of_birth: formData.date_of_birth || null,
+        emergency_contact_name: formData.emergency_contact_name.trim() || null,
+        emergency_contact_phone: formData.emergency_contact_phone.trim() || null,
+        membership_number: membershipNumber,
         is_active: true,
       });
+
       
       // Reset form
       setFormData({
