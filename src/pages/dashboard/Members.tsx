@@ -66,6 +66,7 @@ export default function Members() {
     first_name: '',
     last_name: '',
     phone: '',
+    email: '',
     gender: '',
     marital_status: '',
     address: '',
@@ -76,6 +77,7 @@ export default function Members() {
     emergency_contact_name: '',
     emergency_contact_phone: '',
   });
+
   
   const { data: profiles, isLoading: profilesLoading } = useProfiles();
   const { data: departments } = useDepartments();
