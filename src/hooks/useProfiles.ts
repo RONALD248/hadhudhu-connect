@@ -107,6 +107,7 @@ export function useCreateProfile() {
       first_name: string;
       last_name: string;
       phone?: string | null;
+      email?: string | null;
       gender?: string | null;
       address?: string | null;
       marital_status?: string | null;
@@ -141,14 +142,18 @@ export function useCreateProfile() {
       });
     },
     onError: (error: Error) => {
+      const isDuplicate = /already (belongs|registered)|duplicate key/i.test(error.message);
       toast({
-        title: 'Error',
-        description: error.message,
+        title: isDuplicate ? 'Duplicate member detected' : 'Error',
+        description: isDuplicate
+          ? error.message.replace(/^.*?(Membership number|Email|Phone number)/, '$1')
+          : error.message,
         variant: 'destructive',
       });
     },
   });
 }
+
 
 export function useUpdateProfile() {
   const queryClient = useQueryClient();
