@@ -142,6 +142,7 @@ export default function Members() {
         first_name: firstName,
         last_name: lastName,
         phone: formData.phone.trim() || null,
+        email: formData.email.trim().toLowerCase() || null,
         gender: formData.gender || null,
         marital_status: formData.marital_status || null,
         address: formData.address.trim() || null,
@@ -160,6 +161,7 @@ export default function Members() {
         first_name: '',
         last_name: '',
         phone: '',
+        email: '',
         gender: '',
         marital_status: '',
         address: '',
@@ -170,6 +172,7 @@ export default function Members() {
         emergency_contact_name: '',
         emergency_contact_phone: '',
       });
+
       setIsAddDialogOpen(false);
     } catch (error) {
       // Error handled in hook
