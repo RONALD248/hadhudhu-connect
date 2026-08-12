@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Church, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { PageMeta } from '@/components/seo/PageMeta';
+import { formatPhone, validatePhone } from '@/lib/phone';
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -49,6 +50,17 @@ export default function Register() {
       return;
     }
 
+    const phoneError = validatePhone(formData.phone);
+    if (phoneError) {
+      toast({
+        title: 'Invalid phone number',
+        description: phoneError,
+        variant: 'destructive',
+      });
+      return;
+    }
+
+
     setIsLoading(true);
 
     try {
@@ -57,7 +69,7 @@ export default function Register() {
         password: formData.password,
         firstName: formData.firstName,
         lastName: formData.lastName,
-        phone: formData.phone,
+        phone: formatPhone(formData.phone) ?? '',
       });
       toast({
         title: 'Registration successful!',

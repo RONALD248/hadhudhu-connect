@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { normalizePhone, formatPhone, validatePhone } from '@/lib/phone';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -137,11 +138,37 @@ export default function Members() {
       return;
     }
 
+    const phoneError =
+      validatePhone(formData.phone, 'Phone number') ||
+      validatePhone(formData.emergency_contact_phone, 'Emergency contact phone');
+
+    if (phoneError) {
+      toast({
+        title: 'Invalid phone number',
+        description: phoneError,
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    const normalizedPhone = normalizePhone(formData.phone);
+    if (
+      normalizedPhone &&
+      (profiles || []).some((p) => normalizePhone(p.phone) === normalizedPhone)
+    ) {
+      toast({
+        title: 'Duplicate member detected',
+        description: 'That phone number is already registered to another member.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     try {
       await createProfile.mutateAsync({
         first_name: firstName,
         last_name: lastName,
-        phone: formData.phone.trim() || null,
+        phone: formatPhone(formData.phone),
         email: formData.email.trim().toLowerCase() || null,
         gender: formData.gender || null,
         marital_status: formData.marital_status || null,
@@ -150,10 +177,11 @@ export default function Members() {
         baptism_date: formData.baptism_date || null,
         date_of_birth: formData.date_of_birth || null,
         emergency_contact_name: formData.emergency_contact_name.trim() || null,
-        emergency_contact_phone: formData.emergency_contact_phone.trim() || null,
+        emergency_contact_phone: formatPhone(formData.emergency_contact_phone),
         membership_number: membershipNumber,
         is_active: true,
       });
+
 
       
       // Reset form
@@ -262,8 +290,14 @@ export default function Members() {
                       type="tel" 
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      onBlur={(e) => setFormData({...formData, phone: formatPhone(e.target.value) ?? e.target.value})}
                       placeholder="+254 7XX XXX XXX" 
+                      aria-invalid={!!validatePhone(formData.phone)}
                     />
+                    <p className={`text-xs ${validatePhone(formData.phone) ? 'text-destructive' : 'text-muted-foreground'}`}>
+                      {validatePhone(formData.phone) ?? 'Any format works — saved as +254 7XX XXX XXX.'}
+                    </p>
+
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="membership_number">Membership Number</Label>
