@@ -49,6 +49,17 @@ export default function Register() {
       return;
     }
 
+    const phoneError = validatePhone(formData.phone);
+    if (phoneError) {
+      toast({
+        title: 'Invalid phone number',
+        description: phoneError,
+        variant: 'destructive',
+      });
+      return;
+    }
+
+
     setIsLoading(true);
 
     try {
