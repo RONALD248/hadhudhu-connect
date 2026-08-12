@@ -290,8 +290,14 @@ export default function Members() {
                       type="tel" 
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      onBlur={(e) => setFormData({...formData, phone: formatPhone(e.target.value) ?? e.target.value})}
                       placeholder="+254 7XX XXX XXX" 
+                      aria-invalid={!!validatePhone(formData.phone)}
                     />
+                    <p className={`text-xs ${validatePhone(formData.phone) ? 'text-destructive' : 'text-muted-foreground'}`}>
+                      {validatePhone(formData.phone) ?? 'Any format works — saved as +254 7XX XXX XXX.'}
+                    </p>
+
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="membership_number">Membership Number</Label>
