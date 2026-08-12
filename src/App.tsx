@@ -63,7 +63,7 @@ const App = () => (
     <AuthProvider>
       <TooltipProvider>
         <Toaster />
-        <Sonner />
+        {/* <Sonner /> */}
         <InstallPromptBanner />
 
         <BrowserRouter>
