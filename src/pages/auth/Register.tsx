@@ -69,7 +69,7 @@ export default function Register() {
         password: formData.password,
         firstName: formData.firstName,
         lastName: formData.lastName,
-        phone: formData.phone,
+        phone: formatPhone(formData.phone) ?? '',
       });
       toast({
         title: 'Registration successful!',
