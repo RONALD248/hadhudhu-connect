@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Church, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { PageMeta } from '@/components/seo/PageMeta';
+import { formatPhone, validatePhone } from '@/lib/phone';
 
 export default function Register() {
   const [formData, setFormData] = useState({
