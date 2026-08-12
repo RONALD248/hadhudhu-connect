@@ -137,11 +137,37 @@ export default function Members() {
       return;
     }
 
+    const phoneError =
+      validatePhone(formData.phone, 'Phone number') ||
+      validatePhone(formData.emergency_contact_phone, 'Emergency contact phone');
+
+    if (phoneError) {
+      toast({
+        title: 'Invalid phone number',
+        description: phoneError,
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    const normalizedPhone = normalizePhone(formData.phone);
+    if (
+      normalizedPhone &&
+      (profiles || []).some((p) => normalizePhone(p.phone) === normalizedPhone)
+    ) {
+      toast({
+        title: 'Duplicate member detected',
+        description: 'That phone number is already registered to another member.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     try {
       await createProfile.mutateAsync({
         first_name: firstName,
         last_name: lastName,
-        phone: formData.phone.trim() || null,
+        phone: formatPhone(formData.phone),
         email: formData.email.trim().toLowerCase() || null,
         gender: formData.gender || null,
         marital_status: formData.marital_status || null,
@@ -150,10 +176,11 @@ export default function Members() {
         baptism_date: formData.baptism_date || null,
         date_of_birth: formData.date_of_birth || null,
         emergency_contact_name: formData.emergency_contact_name.trim() || null,
-        emergency_contact_phone: formData.emergency_contact_phone.trim() || null,
+        emergency_contact_phone: formatPhone(formData.emergency_contact_phone),
         membership_number: membershipNumber,
         is_active: true,
       });
+
 
       
       // Reset form
