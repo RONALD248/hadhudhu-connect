@@ -502,6 +502,20 @@ export type Database = {
             referencedRelation: "payment_categories"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "payments_member_profile_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "payments_member_profile_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_limited"
+            referencedColumns: ["user_id"]
+          },
         ]
       }
       pledges: {
