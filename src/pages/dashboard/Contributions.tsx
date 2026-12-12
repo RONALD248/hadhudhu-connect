@@ -71,7 +71,7 @@ export default function Contributions() {
   const { toast } = useToast();
   const { user } = useAuth();
 
-  const { data: payments, isLoading: paymentsLoading } = usePayments();
+  const { data: payments, isLoading: paymentsLoading, error: paymentsError, refetch: refetchPayments } = usePayments();
   const { data: categories } = usePaymentCategories();
   const { data: profiles } = useProfiles();
   const { data: confirmations } = usePaymentConfirmations();
@@ -222,6 +222,8 @@ export default function Contributions() {
                         <Input 
                           id="amount" 
                           type="number" 
+                          min="0.01"
+                          step="0.01"
                           placeholder="0.00" 
                           value={amount}
                           onChange={(e) => setAmount(e.target.value)}
@@ -298,6 +300,12 @@ export default function Contributions() {
       <PaymentInstructions />
 
       {/* Stats Cards */}
+      {paymentsError && (
+        <div role="alert" className="flex flex-wrap items-center gap-3 border border-destructive p-4 text-destructive">
+          <p>Payments could not be loaded. Your saved records have not been removed.</p>
+          <Button variant="outline" onClick={() => refetchPayments()}>Retry</Button>
+        </div>
+      )}
       {canViewPayments && (
         <div className="grid gap-4 md:grid-cols-4">
           {[

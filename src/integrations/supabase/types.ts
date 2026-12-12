@@ -576,6 +576,20 @@ export type Database = {
             referencedRelation: "payment_categories"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "pledges_member_profile_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "pledges_member_profile_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_limited"
+            referencedColumns: ["user_id"]
+          },
         ]
       }
       profiles: {
@@ -770,6 +784,37 @@ export type Database = {
         Returns: undefined
       }
       normalize_phone: { Args: { _phone: string }; Returns: string }
+      record_pledge_payment: {
+        Args: {
+          _amount: number
+          _description?: string
+          _payment_method: string
+          _pledge_id: string
+          _reference_number?: string
+        }
+        Returns: {
+          amount: number
+          category_id: string
+          created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          deleted_reason: string | null
+          description: string | null
+          due_date: string | null
+          fulfilled_amount: number | null
+          id: string
+          is_deleted: boolean
+          status: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "pledges"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       app_role:

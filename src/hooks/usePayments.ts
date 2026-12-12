@@ -54,18 +54,23 @@ export function usePayments() {
   return useQuery({
     queryKey: ['payments'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('payments')
-        .select(`
+      const [paymentsResult, profilesResult] = await Promise.all([
+        supabase.from('payments').select(`
           *,
           profiles:user_id (first_name, last_name),
           payment_categories:category_id (name)
-        `)
-        .eq('is_deleted', false)
-        .order('payment_date', { ascending: false });
-
-      if (error) throw error;
-      return data as unknown as PaymentWithDetails[];
+        `).eq('is_deleted', false).order('payment_date', { ascending: false }),
+        supabase.rpc('get_profiles_for_secretary'),
+      ]);
+      if (paymentsResult.error) throw paymentsResult.error;
+      if (profilesResult.error) throw profilesResult.error;
+      const names = new Map((profilesResult.data || []).map(p => [p.user_id, p]));
+      return (paymentsResult.data as unknown as PaymentWithDetails[]).map(p => {
+        const profile = names.get(p.user_id);
+        return { ...p, profiles: profile ? {
+          first_name: profile.first_name, last_name: profile.last_name,
+        } : p.profiles };
+      });
     },
   });
 }
@@ -411,60 +416,21 @@ export function useRecordPledgePayment() {
 
   return useMutation({
     mutationFn: async (paymentData: PledgePaymentData) => {
-      // First, get the current pledge
-      const { data: pledge, error: pledgeError } = await supabase
-        .from('pledges')
-        .select('*')
-        .eq('id', paymentData.pledge_id)
-        .single();
-
-      if (pledgeError) throw pledgeError;
-      if (!pledge) throw new Error('Pledge not found');
-
-      // Calculate new fulfilled amount
-      const newFulfilledAmount = Number(pledge.fulfilled_amount) + paymentData.amount;
-      const pledgeAmount = Number(pledge.amount);
-      
-      // Determine new status
-      let newStatus = pledge.status;
-      if (newFulfilledAmount >= pledgeAmount) {
-        newStatus = 'fulfilled';
-      } else if (newFulfilledAmount > 0) {
-        newStatus = 'pending'; // Keep as pending if partially fulfilled
-      }
-
-      // Record the payment in payments table
-      const { error: paymentError } = await supabase
-        .from('payments')
-        .insert({
-          user_id: pledge.user_id,
-          category_id: pledge.category_id,
-          amount: paymentData.amount,
-          payment_method: paymentData.payment_method,
-          reference_number: paymentData.reference_number || null,
-          description: paymentData.description || `Pledge payment`,
-          payment_date: new Date().toISOString().split('T')[0],
-        });
-
-      if (paymentError) throw paymentError;
-
-      // Update the pledge with new fulfilled amount and status
-      const { data: updatedPledge, error: updateError } = await supabase
-        .from('pledges')
-        .update({
-          fulfilled_amount: newFulfilledAmount,
-          status: newStatus,
-        })
-        .eq('id', paymentData.pledge_id)
-        .select()
-        .single();
-
-      if (updateError) throw updateError;
-      return updatedPledge;
+      const { data, error } = await supabase.rpc('record_pledge_payment', {
+        _pledge_id: paymentData.pledge_id,
+        _amount: paymentData.amount,
+        _payment_method: paymentData.payment_method,
+        _reference_number: paymentData.reference_number?.trim() || undefined,
+        _description: paymentData.description?.trim() || undefined,
+      });
+      if (error) throw error;
+      if (!data) throw new Error('Pledge payment was not saved. Please try again.');
+      return data;
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['pledges'] });
-      queryClient.invalidateQueries({ queryKey: ['payments'] });
+      ['pledges', 'payments', 'pledge_payments', 'payment_confirmations', 'my_receipts', 'activity_logs'].forEach(key =>
+        queryClient.invalidateQueries({ queryKey: [key] })
+      );
       
       const isFulfilled = data.status === 'fulfilled';
       toast({

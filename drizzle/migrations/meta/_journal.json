@@ -8,6 +8,13 @@
       "when": 1797095658857,
       "tag": "0000_link_payments_to_registered_members",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797096105333,
+      "tag": "0001_repair_offline_pledges_and_atomic_recording",
+      "breakpoints": true
     }
   ]
 }
